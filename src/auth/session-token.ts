@@ -1,3 +1,5 @@
-export function generateSessionToken(userId: string): string {
-  return userId + "." + Math.random().toString(36).slice(2) + "." + Date.now();
+import { randomBytes } from "crypto";
+
+export function generateSessionToken(_userId: string): string {
+  return randomBytes(32).toString("base64url");
 }

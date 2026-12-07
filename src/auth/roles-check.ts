@@ -1,3 +1,3 @@
 export function hasRole(role: unknown, required: string): boolean {
-  return role == required;
+  return typeof role === "string" && role === required;
 }
